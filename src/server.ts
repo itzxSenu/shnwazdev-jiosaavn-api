@@ -24,7 +24,7 @@ app.get('/yt-audio', async (c) => {
       '-f', 'bestaudio[ext=m4a]/bestaudio',
       '-g',
       '--no-warnings',
-      `https://youtube.com{id}`
+      'https://youtube.com' + id
     ], { timeout: 25000 })
     const url = stdout.trim().split('\n')[0]
     if (!url) return c.json({ error: 'No stream found' }, 404)
@@ -42,7 +42,7 @@ app.get('/yt-video', async (c) => {
       '-f', 'best[ext=mp4][height<=720]/best[ext=mp4]/best',
       '-g',
       '--no-warnings',
-      `https://youtube.com{id}`
+     'https://youtube.com' + id
     ], { timeout: 25000 })
     const url = stdout.trim().split('\n')[0]
     if (!url) return c.json({ error: 'No video found' }, 404)
